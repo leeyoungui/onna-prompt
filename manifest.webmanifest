@@ -1,0 +1,29 @@
+{
+  "name": "ONNA Prompt - AI 이미지 프롬프트 메이커",
+  "short_name": "ONNA Prompt",
+  "description": "원하는 이미지 스타일을 고르면 AI 이미지 프롬프트가 자동으로 완성됩니다.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5570ff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

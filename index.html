@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5570ff">
+<meta name="description" content="사진과 원하는 스타일만 고르면 AI 이미지 프롬프트가 자동으로 완성되는 ONNA Prompt. 프롬프트가 어려운 분도 쉽게 시작하세요.">
+<meta property="og:title" content="ONNA Prompt | 이미지 프롬프트 메이커">
+<meta property="og:description" content="만들어보고 싶은 이미지는 있는데 프롬프트가 어렵다면? 고르면 완성되는 AI 이미지 프롬프트.">
+<meta property="og:type" content="website">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ONNA Prompt">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="onna-ga-id" content="">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://leeyoungui.github.io/onna-prompt/">
+<meta property="og:url" content="https://leeyoungui.github.io/onna-prompt/">
+<meta property="og:image" content="https://leeyoungui.github.io/onna-prompt/assets/social/og-onna-prompt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ONNA Prompt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ONNA Prompt | 이미지 프롬프트 메이커">
+<meta name="twitter:description" content="요즘 보던 AI 이미지, 프롬프트 몰라도 바로 만들어보세요.">
+<meta name="twitter:image" content="https://leeyoungui.github.io/onna-prompt/assets/social/og-onna-prompt.jpg">
+<title>ONNA Prompt | 이미지 프롬프트 메이커</title>
+<link rel="preload" as="image" href="assets/onna-hero-3d.png">
+<link rel="preload" as="image" href="assets/onna-guide-upload.png">
+<link rel="preload" as="image" href="assets/onna-guide-style.png">
+<link rel="preload" as="image" href="assets/onna-guide-think.png">
+<link rel="preload" as="image" href="assets/onna-guide-thumbs.png">
+<link rel="preload" as="image" href="assets/onna-guide-tablet.png">
+<link rel="preload" as="image" href="assets/onna-guide-share.png">
+<link rel="preload" as="image" href="assets/onna-guide-teacher.png">
+<style>
+:root{--blue:#5570ff;--blue2:#4059da;--green:#78d957;--ink:#172033;--muted:#6b7488;--line:#dfe4ee;--soft:#f5f7fb;--cream:#fff9ed;--pink:#ffedf4;--violet:#f0edff;--shadow:0 14px 40px rgba(39,56,104,.12);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef2f7;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.55;-webkit-tap-highlight-color:transparent}.app{width:min(100%,720px);min-height:100dvh;margin:auto;background:#fff;box-shadow:var(--shadow)}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(223,228,238,.9);padding:max(10px,env(safe-area-inset-top)) 16px 10px}.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:9px;font-weight:950;letter-spacing:-.03em}.brandmark{width:29px;height:29px;border-radius:9px;background:conic-gradient(from 20deg,var(--blue),var(--green),#9f75ed,var(--blue));box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}.brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:800;letter-spacing:.02em}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:#fff;display:grid;place-items:center}.progress{height:5px;background:#edf0f6;border-radius:99px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.25s}.wrap{padding:22px 16px 112px}.screen{display:none;animation:fade .22s ease}.screen.active{display:block}@keyframes fade{from{opacity:.2;transform:translateY(6px)}}.eyebrow{font-size:.83rem;font-weight:950;color:var(--blue);margin-bottom:5px}.trendpill{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;background:#fff0e8;color:#a84c24;font-size:.76rem;font-weight:900}.hero h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-.055em;margin:12px 0 13px}.hero p{font-size:1.04rem;color:var(--muted);margin:0 0 18px}.hero strong{color:var(--ink)}.primary,.secondary,.softbtn,.sharebtn{border:0;border-radius:15px;padding:14px 17px;font-weight:950;min-height:50px}.primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(85,112,255,.23)}.primary:active{transform:translateY(1px)}.secondary{background:var(--green);color:#18351f}.softbtn{background:#edf1f7;color:#45516a}.sharebtn{background:#151b2a;color:#fff}.heroactions{display:grid;gap:10px}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.trust div{padding:10px 7px;border-radius:14px;background:var(--soft);text-align:center;font-size:.78rem;color:#525d72;font-weight:850}.sectiontitle{font-size:1.55rem;line-height:1.25;letter-spacing:-.035em;margin:6px 0 8px}.desc{color:var(--muted);margin:0 0 18px}.demo{margin-top:22px}.demo h3{font-size:1rem;margin:0 0 10px}.trendrow{display:flex;gap:10px;overflow:auto;padding:2px 1px 8px;scrollbar-width:none}.trendrow::-webkit-scrollbar{display:none}.mini-card{flex:0 0 142px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff}.mini-art{height:118px;display:grid;place-items:center;font-size:2.15rem;position:relative;overflow:hidden}.mini-art:after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 35%,rgba(255,255,255,.35))}.mini-card b{display:block;padding:10px 11px 2px;font-size:.87rem}.mini-card small{display:block;padding:0 11px 10px;color:var(--muted);font-size:.72rem}.film{background:linear-gradient(135deg,#806451,#e0a169,#708b8c);filter:saturate(.75)}.toy{background:linear-gradient(145deg,#dce5ff,#f8d9ed)}.scrap{background:repeating-linear-gradient(12deg,#fff7e5 0 9px,#f0e9db 10px 11px)}.poster{background:linear-gradient(145deg,#182338,#74393c,#d79255)}.doodle{background:radial-gradient(circle at 20% 35%,#ffb9d1 0 5px,transparent 6px),radial-gradient(circle at 70% 55%,#5570ff 0 5px,transparent 6px),#fff9d8;background-size:35px 35px}.water{background:radial-gradient(circle at 30% 35%,rgba(85,112,255,.55),transparent 34%),radial-gradient(circle at 68% 60%,rgba(120,217,87,.62),transparent 36%),#fff}.field{margin:20px 0}.field>label,.field>legend{display:block;font-weight:950;margin-bottom:8px}.hint{font-size:.86rem;color:var(--muted);margin:4px 0 9px}.upload{border:2px dashed #bdc6d7;background:var(--soft);border-radius:20px;padding:18px;text-align:center}.upload input{display:none}.uploadbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 15px;border-radius:13px;background:var(--blue);color:#fff;font-weight:950;cursor:pointer}.preview{width:100%;max-height:330px;object-fit:contain;margin-top:13px;border-radius:14px;background:#fff;display:none}.privacy{font-size:.78rem;color:var(--muted);margin:10px 0 0}.current-photo{display:none;align-items:center;gap:10px;border:1px solid var(--line);border-radius:15px;padding:9px;margin:0 0 16px;background:#fff}.current-photo.show{display:flex}.current-photo img{width:58px;height:58px;border-radius:11px;object-fit:cover;background:#eee}.current-photo div{min-width:0}.current-photo b{display:block;font-size:.88rem}.current-photo span{font-size:.77rem;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{position:relative}.option input{position:absolute;opacity:0;pointer-events:none}.option label{display:block;height:100%;padding:13px;border:2px solid var(--line);border-radius:16px;background:#fff}.option input:checked+label{border-color:var(--blue);background:#f1f4ff;box-shadow:0 0 0 3px rgba(85,112,255,.08)}.option b{display:block;font-size:.92rem;margin-bottom:2px}.option small{display:block;color:var(--muted);font-size:.76rem}.purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.purpose-card{position:relative}.purpose-card input{position:absolute;opacity:0}.purpose-card label{display:block;padding:15px;border:2px solid var(--line);border-radius:18px;min-height:115px}.purpose-card input:checked+label{border-color:var(--blue);background:#f1f4ff}.purpose-card .emoji{font-size:1.65rem}.purpose-card b{display:block;margin-top:8px}.purpose-card small{color:var(--muted);font-size:.76rem}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #cbd3e1;background:#fff;color:#47536b;border-radius:999px;padding:8px 11px;font-size:.85rem}.chip.selected{background:#edf1ff;border-color:var(--blue);color:#2949c7;font-weight:900}.style-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 11px}.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}.seg button{border:0;background:transparent;border-radius:10px;padding:7px 10px;font-size:.79rem;font-weight:900;color:var(--muted)}.seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(30,40,80,.08)}.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.style-card{position:relative}.style-card input{position:absolute;opacity:0}.style-card label{display:block;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;height:100%}.style-card input:checked+label{border-color:var(--blue);box-shadow:0 0 0 3px rgba(85,112,255,.09)}.style-visual{height:110px;display:grid;place-items:center;font-size:2rem;position:relative}.style-visual .badge{position:absolute;left:8px;top:8px;font-size:.65rem;background:#181f30;color:#fff;border-radius:999px;padding:4px 7px}.style-copy{padding:11px}.style-copy b{display:block;font-size:.89rem;line-height:1.25}.style-copy small{display:block;color:var(--muted);font-size:.72rem;line-height:1.35;margin-top:3px}.sv-sketch{background:repeating-linear-gradient(15deg,#eee 0 2px,#fff 3px 9px)}.sv-water{background:radial-gradient(circle at 32% 35%,rgba(97,124,255,.62),transparent 33%),radial-gradient(circle at 68% 58%,rgba(120,217,87,.63),transparent 36%),#fff}.sv-story{background:linear-gradient(145deg,#f7edd7,#dfead6,#f2dedf)}.sv-oil{background:linear-gradient(125deg,#2d478f,#8e4d78,#d68d36,#497f56)}.sv-chibi{background:radial-gradient(circle at 50% 42%,#fff 0 20px,#f2c6b3 21px 37px,transparent 38px),linear-gradient(#d9e5ff,#f4dfff)}.sv-toy{background:linear-gradient(145deg,#cddaff,#ffddeb);box-shadow:inset 0 0 0 13px rgba(255,255,255,.46)}.sv-film{background:linear-gradient(135deg,#806451,#d99a68,#768c91);filter:saturate(.72)}.sv-cam{background:linear-gradient(120deg,#2c3150,#b65275,#63a3a0);filter:saturate(.75)}.sv-scrap{background:repeating-linear-gradient(12deg,#fff7e5 0 9px,#ece4d5 10px 11px)}.sv-poster{background:linear-gradient(145deg,#121827,#6e343c,#d79554)}.sv-flash{background:radial-gradient(circle at 50% 44%,#fff 0 18px,transparent 19px),linear-gradient(145deg,#191a21,#816867)}.sv-editorial{background:linear-gradient(145deg,#e9e7e3,#b5b3ae,#f8f8f6)}.sv-doodle{background:radial-gradient(circle at 22% 35%,#ffb9d1 0 5px,transparent 6px),radial-gradient(circle at 70% 55%,#5570ff 0 5px,transparent 6px),#fff9d8;background-size:35px 35px}.sv-clay{background:linear-gradient(145deg,#f1c7b7,#c9d7be,#e9d3a8)}.sv-pixel{background:linear-gradient(90deg,#8aa1ff 25%,transparent 25%) 0 0/18px 18px,linear-gradient(#f2c0d2 25%,#fff4d4 25%) 0 0/18px 18px}.sv-mini{background:linear-gradient(145deg,#d6e8db,#f4dcbd)}.input,select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;background:#fff;padding:13px 14px;outline:0;color:var(--ink)}textarea{min-height:95px;resize:vertical}.input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(85,112,255,.1)}.sticky-actions{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:9px}.sticky-actions button{flex:1}.prompt-card{border-radius:20px;background:#151c2c;color:#f8faff;padding:17px}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.prompt-head b{font-size:.9rem}.prompt-text{white-space:pre-wrap;max-height:0;overflow:hidden;font-size:.88rem;line-height:1.63;transition:max-height .35s ease}.prompt-card.open .prompt-text{max-height:800px;overflow:auto}.toggleprompt{border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:10px;padding:6px 9px;font-size:.75rem}.successbox{padding:16px;border-radius:18px;background:linear-gradient(135deg,#eef2ff,#f1ffe9);border:1px solid #dce5dd;margin-bottom:15px}.successbox b{display:block;font-size:1.1rem}.copymsg{min-height:24px;color:#24753d;font-weight:900;font-size:.86rem;margin:7px 0}.ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.ai-grid a{text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:11px;font-weight:900;background:#fff}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare figure{margin:0;border:1px solid var(--line);border-radius:16px;padding:8px;background:var(--soft)}.compare figcaption{text-align:center;font-size:.78rem;font-weight:900;margin-bottom:6px}.compare img,.placeholder{width:100%;height:230px;border-radius:11px;object-fit:contain;background:#fff}.placeholder{border:2px dashed #c9d0dc;display:grid;place-items:center;text-align:center;color:var(--muted);padding:10px;font-size:.82rem}.resultinput{display:none}.share-preview{padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--soft);white-space:pre-wrap;font-size:.88rem}.smalllinks{display:flex;justify-content:center;gap:15px;margin-top:17px;font-size:.78rem}.smalllinks button{border:0;background:none;color:var(--muted);text-decoration:underline}.notice{padding:12px 14px;border-radius:14px;background:#fff6dd;border-left:4px solid #e4b43d;font-size:.84rem}.footer{text-align:center;color:#8a92a2;font-size:.75rem;margin-top:28px}.hidden{display:none!important}dialog{width:min(94%,560px);border:0;border-radius:20px;padding:0;box-shadow:var(--shadow)}dialog::backdrop{background:rgba(20,28,49,.5)}.modal{padding:20px}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:.88rem}.modal-actions{display:flex;gap:9px;margin-top:14px}.modal-actions button{flex:1}
+@media(min-width:650px){.wrap{padding-inline:24px}.styles{grid-template-columns:repeat(3,1fr)}.purpose-grid{grid-template-columns:repeat(3,1fr)}.style-visual{height:125px}.heroactions{grid-template-columns:1fr 1fr}.compare img,.placeholder{height:300px}}
+@media(max-width:390px){.trust{grid-template-columns:1fr}.purpose-card label{min-height:105px}.brand span{font-size:.92rem}.compare{grid-template-columns:1fr}.compare img,.placeholder{height:240px}}
+
+.challenge-banner{display:none;margin:0 0 18px;padding:14px 15px;border-radius:17px;background:linear-gradient(135deg,#edf1ff,#fff2f7);border:1px solid #dfe3ff}.challenge-banner.show{display:block}.challenge-banner b{display:block;margin-bottom:3px}.challenge-banner span{font-size:.84rem;color:var(--muted)}.challenge-banner button{margin-top:10px;width:100%}.mini-card{cursor:pointer;transition:.18s}.mini-card:active{transform:scale(.98)}.mini-card[data-pick]:hover{border-color:#b8c4ff}.viral-card{margin-top:18px;padding:17px;border-radius:20px;background:linear-gradient(145deg,#151c2c,#293759);color:#fff}.viral-card h3{margin:0 0 6px;font-size:1.05rem}.viral-card p{margin:0 0 12px;color:#dce3f4;font-size:.86rem}.viral-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.viral-actions button{min-height:46px;border:0;border-radius:13px;font-weight:900}.challengebtn{background:#fff;color:#1f2b47}.captionbtn{background:#7ed957;color:#19351f}.follow-card{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:18px;background:#fff}.follow-card b{display:block}.follow-card p{margin:4px 0 10px;color:var(--muted);font-size:.84rem}.sns-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sns-links a{text-decoration:none;text-align:center;border-radius:12px;padding:11px;border:1px solid var(--line);font-weight:900;color:var(--ink);background:var(--soft)}.viral-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);width:min(calc(100% - 32px),520px);z-index:80;background:#172033;color:#fff;padding:12px 14px;border-radius:14px;text-align:center;font-size:.86rem;font-weight:850;opacity:0;pointer-events:none;transition:.2s}.viral-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.style-card .newbadge{position:absolute;right:8px;top:8px;font-size:.62rem;background:#fff;color:#45506a;border-radius:999px;padding:4px 7px;border:1px solid rgba(0,0,0,.06)}
+.sv-photobooth{background:linear-gradient(90deg,#ece8e2 24%,#fff 24% 26%,#d8ccd0 26% 49%,#fff 49% 51%,#c5d2d9 51% 74%,#fff 74% 76%,#e8d8be 76%)}.sv-sticker{background:radial-gradient(circle at 28% 35%,#fff 0 18px,#ffb7cc 19px 24px,transparent 25px),radial-gradient(circle at 70% 60%,#fff 0 17px,#8cb0ff 18px 23px,transparent 24px),#fff8cf}.sv-knit{background:repeating-linear-gradient(45deg,#e8cfc0 0 5px,#f5e2d7 6px 10px)}.sv-keyring{background:radial-gradient(circle at 50% 47%,rgba(255,255,255,.85) 0 25px,rgba(160,190,255,.7) 26px 31px,transparent 32px),linear-gradient(145deg,#dce7ff,#ffe3ee)}.sv-magazine{background:linear-gradient(145deg,#f1eee8,#c9c5bd);box-shadow:inset 0 16px 0 rgba(255,255,255,.68)}.sv-isometric{background:linear-gradient(30deg,#d9e8ff 12%,transparent 12.5%,transparent 87%,#d9e8ff 87.5%),linear-gradient(150deg,#e9d7ff 12%,transparent 12.5%,transparent 87%,#e9d7ff 87.5%),#f9fbff;background-size:40px 70px}.sv-postcard{background:linear-gradient(145deg,#e8b777,#72a6a0,#d96e68);filter:saturate(.72)}.sv-blindbox{background:linear-gradient(145deg,#ffd8e6,#d8e7ff,#fff0ba);box-shadow:inset 0 0 0 14px rgba(255,255,255,.36)}
+
+/* === ONNA EDULAB brand character system === */
+.brand-logo{display:block;width:auto;height:30px;max-width:205px;object-fit:contain}
+.onna-hero-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 154px;align-items:end;gap:8px;margin:10px 0 4px;padding:14px 12px 8px;border-radius:24px;background:linear-gradient(135deg,#f3f6ff 0%,#fbfff4 58%,#fff9ee 100%);overflow:hidden;border:1px solid #e3e8f1}
+.onna-hero-wrap:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-46px;top:-68px;background:rgba(126,217,87,.13)}
+.onna-hero-copy{position:relative;z-index:1;padding:4px 0 12px 4px}
+.onna-hero-copy b{display:block;font-size:.86rem;color:var(--blue);margin-bottom:5px}
+.onna-hero-copy strong{display:block;font-size:1.05rem;line-height:1.4;letter-spacing:-.025em}
+.onna-hero-character{position:relative;z-index:1;width:150px;max-height:175px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(40,50,90,.10))}
+.onna-guide{display:flex;align-items:center;gap:10px;margin:10px 0 17px;padding:10px 12px 10px 8px;border:1px solid #e2e7f0;border-radius:18px;background:linear-gradient(135deg,#f8faff,#fbfff7);box-shadow:0 7px 20px rgba(40,56,100,.06)}
+.onna-guide img{width:62px;height:62px;object-fit:contain;flex:0 0 auto}
+.onna-guide__copy{min-width:0}.onna-guide__copy b{display:block;color:#3e5eb3;font-size:.72rem;margin-bottom:2px;letter-spacing:.02em}.onna-guide__copy span{display:block;font-size:.88rem;font-weight:850;line-height:1.42;color:#303a4d}
+.onna-guide.compact{margin-top:3px}.onna-guide.success-guide{background:linear-gradient(135deg,#eef3ff,#f4ffeb);border-color:#dbe7d7}.onna-guide.share-guide{background:linear-gradient(135deg,#fff8e9,#f1f5ff);border-color:#ebe0c7}.onna-guide.teacher-guide{background:linear-gradient(135deg,#eff3ff,#effdea)}
+.onna-badge{display:inline-flex;align-items:center;gap:5px;font-size:.71rem;font-weight:950;color:#3856a2;background:#edf2ff;padding:5px 8px;border-radius:999px;margin-bottom:4px}.teacher-pick{display:none}.teacher-pick.show{display:flex}.subguide{margin-top:12px}
+.brand-signature{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0 4px;color:#7c8494;font-size:.72rem}.brand-signature img{height:18px;width:auto;opacity:.82}
+@media(max-width:430px){.brand-logo{height:25px;max-width:172px}.onna-hero-wrap{grid-template-columns:minmax(0,1fr) 126px;padding:12px 8px 6px}.onna-hero-character{width:126px;max-height:155px}.onna-hero-copy strong{font-size:.96rem}.onna-guide img{width:54px;height:54px}.onna-guide__copy span{font-size:.84rem}}
+
+.install-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;width:min(calc(100% - 24px),680px);background:#fff;border:1px solid #dfe4ee;border-radius:20px;box-shadow:0 18px 42px rgba(30,42,75,.18);padding:14px 14px 12px;display:grid;grid-template-columns:58px 1fr;gap:12px}
+.install-banner[hidden]{display:none}.install-banner img{width:58px;height:58px;object-fit:contain}.install-copy b{display:block;font-size:.95rem;margin-bottom:2px}.install-copy p{margin:0;color:#526078;font-size:.85rem;line-height:1.5}.install-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.install-actions button{border:0;border-radius:12px;padding:11px 12px;font-weight:900}.install-primary{background:var(--blue);color:#fff}.install-ghost{background:#edf1f7;color:#44516b}.install-link{background:#fff;border:1px solid var(--line)!important;color:var(--ink)}
+.helpsteps{display:grid;gap:10px;margin:14px 0}.helpstep{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:#f7f9fc}.helpstep .num{width:28px;height:28px;border-radius:999px;background:#5570ff;color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}.helpstep b{display:block;margin-bottom:3px}.helpstep p{margin:0;color:#5a667e;font-size:.9rem;line-height:1.5}.meta-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px;font-size:.78rem}.meta-links a{color:#6a7488;text-decoration:underline}
+@media(max-width:430px){.install-banner{grid-template-columns:50px 1fr;bottom:calc(82px + env(safe-area-inset-bottom));padding:12px}.install-banner img{width:50px;height:50px}.install-actions{display:grid;grid-template-columns:1fr 1fr}.install-actions .install-link{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="toprow">
+    <div class="brand"><img class="brand-logo" src="assets/onnaedulab-logo.png" alt="ONNA EDULAB"></div>
+    <button class="iconbtn" id="settingsBtn" aria-label="설정">⚙️</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+</header>
+<main class="wrap">
+<section class="screen active hero" data-screen="start">
+  <div class="challenge-banner" id="challengeBanner"><b id="challengeTitle">친구가 스타일을 추천했어요 ✨</b><span id="challengeText"></span><button class="primary" id="challengeStart">이 스타일로 해보기</button></div>
+  <span class="trendpill">🔥 SNS 인기 스타일 업데이트</span>
+  <div class="onna-hero-wrap">
+    <div class="onna-hero-copy"><b>ONNA가 같이 해볼게요</b><strong>“요즘 본 그 이미지,<br>프롬프트 몰라도 만들 수 있어요!”</strong></div>
+    <img class="onna-hero-character" src="assets/onna-hero-3d.png" alt="ONNA 캐릭터가 온나에듀랩 심볼을 들고 안내하는 모습">
+  </div>
+  <h1>만들어보고 싶은 이미지는 있는데<br><span style="color:var(--blue)">프롬프트가 어렵다면?</span></h1>
+  <p>사진과 원하는 스타일만 골라보세요.<br><strong>이미지 프롬프트는 자동으로 만들어드릴게요.</strong></p>
+  <div class="heroactions">
+    <button class="primary" data-go="1">📷 사진으로 시작하기</button>
+    <button class="softbtn" id="resumeBtn">↩ 최근 작업 이어하기</button>
+  </div>
+  <div class="onna-guide compact subguide"><img src="assets/onna-guide-welcome.png" alt="ONNA 환영 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA WELCOME</b><span>처음이어도 괜찮아요. 사진을 고르고, 마음에 드는 스타일만 고르면 제가 프롬프트를 정리해드릴게요.</span></div></div>
+  <div class="trust"><div>🔒 사진 서버 저장 없음</div><div>⚡ 회원가입 없이 바로</div><div>📱 모바일 한 손 사용</div></div>
+  <div class="demo">
+    <h3>요즘 많이 만드는 스타일</h3>
+    <div class="trendrow">
+      <div class="mini-card" data-pick="컬렉터블 토이 패키지"><div class="mini-art toy">🧸</div><b>토이 패키지</b><small>피규어·굿즈 느낌</small></div>
+      <div class="mini-card" data-pick="90년대 디스포저블 필름"><div class="mini-art film">📸</div><b>90s 필름</b><small>빛바랜 스냅</small></div>
+      <div class="mini-card" data-pick="빈티지 스크랩북 콜라주"><div class="mini-art scrap">✂️</div><b>스크랩북</b><small>다이어리 콜라주</small></div>
+      <div class="mini-card" data-pick="시네마틱 영화 포스터"><div class="mini-art poster">🎬</div><b>영화 포스터</b><small>시네마틱 포스터</small></div>
+      <div class="mini-card" data-pick="손그림 낙서 오버레이"><div class="mini-art doodle">✏️</div><b>낙서 오버레이</b><small>손그림 감성</small></div>
+      <div class="mini-card" data-pick="수채화 그림책"><div class="mini-art water">🎨</div><b>수채화</b><small>따뜻한 그림책</small></div>
+    </div>
+  </div>
+  <div class="notice"><b>안전하게 사용해요.</b> 본인 또는 사용 허락을 받은 이미지를 사용하고, 공개 전 개인정보·상표·타인의 얼굴이 포함됐는지 확인해주세요.</div>
+  <div class="brand-signature"><img src="assets/onnaedulab-logo.png" alt="ONNA EDULAB"><span>AI를 어렵지 않게, 바로 써보게</span></div>
+</section>
+
+<section class="screen" data-screen="1">
+  <div class="eyebrow">1 / 4 · 시작</div><h2 class="sectiontitle">무엇을 만들어보고 싶나요?</h2><p class="desc">목적을 먼저 고르면 필요한 프롬프트 구조를 자동으로 맞춰드려요.</p>
+  <div class="onna-guide compact"><img src="assets/onna-guide-upload.png" alt="ONNA 사진 업로드 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA TIP · 사진 업로드</b><span>사진 한 장이면 시작할 수 있어요. 정면이나 핵심 특징이 잘 보이는 사진이면 더 좋아요.</span></div></div>
+  <div class="upload"><input type="file" id="originalFile" accept="image/*"><label class="uploadbtn" for="originalFile">📷 원본 사진 선택</label><img id="originalPreview" class="preview" alt="선택한 원본"><p class="privacy">🔒 선택한 이미지는 이 브라우저에서 미리보기만 하며 서버에 저장하지 않습니다.</p></div>
+  <fieldset class="field"><legend>만들기 목적</legend><div class="purpose-grid" id="purposes">
+    <div class="purpose-card"><input type="radio" name="purpose" id="p1" value="trend"><label for="p1"><span class="emoji">🔥</span><b>유행 이미지</b><small>SNS에서 본 스타일 따라하기</small></label></div>
+    <div class="purpose-card"><input type="radio" name="purpose" id="p2" value="portrait"><label for="p2"><span class="emoji">👤</span><b>내 사진 변환</b><small>프로필·감성 사진</small></label></div>
+    <div class="purpose-card"><input type="radio" name="purpose" id="p3" value="character"><label for="p3"><span class="emoji">🧸</span><b>캐릭터</b><small>캐릭터·반려동물</small></label></div>
+    <div class="purpose-card"><input type="radio" name="purpose" id="p4" value="promo"><label for="p4"><span class="emoji">📢</span><b>SNS 홍보</b><small>카드뉴스·홍보 이미지</small></label></div>
+    <div class="purpose-card"><input type="radio" name="purpose" id="p5" value="product"><label for="p5"><span class="emoji">🛍️</span><b>제품·굿즈</b><small>상품·패키지·목업</small></label></div>
+    <div class="purpose-card"><input type="radio" name="purpose" id="p6" value="teacher"><label for="p6"><span class="emoji">👩‍🏫</span><b>선생님용</b><small>수업·교육 콘텐츠</small></label></div>
+  </div></fieldset>
+  <div class="onna-guide teacher-guide teacher-pick" id="teacherGuide"><img src="assets/onna-guide-teacher.png" alt="ONNA 선생님용 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA FOR TEACHERS</b><span>선생님용을 고르면 활동지 삽화, 수업 포스터, 개념 이미지처럼 설명이 잘 보이는 방향으로 프롬프트를 잡기 쉬워요.</span></div></div>
+  <fieldset class="field"><legend>원본 유형</legend><div class="grid2">
+    <div class="option"><input type="radio" name="subject" id="s1" value="인물 사진"><label for="s1"><b>👤 인물</b><small>셀카·프로필·인물</small></label></div>
+    <div class="option"><input type="radio" name="subject" id="s2" value="반려동물 사진"><label for="s2"><b>🐾 반려동물</b><small>강아지·고양이 등</small></label></div>
+    <div class="option"><input type="radio" name="subject" id="s3" value="캐릭터 또는 직접 그린 그림"><label for="s3"><b>🎭 캐릭터</b><small>캐릭터·손그림</small></label></div>
+    <div class="option"><input type="radio" name="subject" id="s4" value="제품 또는 굿즈"><label for="s4"><b>🎁 제품</b><small>상품·패키지</small></label></div>
+    <div class="option"><input type="radio" name="subject" id="s5" value="음식 또는 메뉴"><label for="s5"><b>🍰 음식</b><small>메뉴·디저트</small></label></div>
+    <div class="option"><input type="radio" name="subject" id="s6" value="풍경, 여행지 또는 공간"><label for="s6"><b>🌿 장소</b><small>풍경·건물·공간</small></label></div>
+  </div></fieldset>
+  <div class="sticky-actions"><button class="softbtn" data-go="start">이전</button><button class="primary" data-next="2">다음</button></div>
+</section>
+
+<section class="screen" data-screen="2">
+  <div class="eyebrow">2 / 4 · 스타일</div><h2 class="sectiontitle">어떤 느낌으로 만들어볼까요?</h2><p class="desc">스타일 이름을 몰라도 괜찮아요. 보고 마음에 드는 것을 고르세요.</p>
+  <div class="onna-guide"><img src="assets/onna-guide-style.png" alt="ONNA 스타일 추천" loading="lazy"><div class="onna-guide__copy"><b>ONNA PICK · 스타일 추천</b><span>처음이라면 <strong>HOT</strong> 표시가 있는 인기 스타일이나 ONNA 추천 감성부터 골라보세요.</span></div></div>
+  <div class="current-photo" id="photoSticky2"><img class="tinyPreview" alt="원본 미리보기"><div><b>현재 원본</b><span>처음 선택한 사진을 기준으로 프롬프트를 만들어요.</span></div></div>
+  <div class="style-tools"><span class="hint" style="margin:0">총 24가지 스타일</span><div class="seg"><button class="active" data-filter="all">전체</button><button data-filter="trend">인기</button><button data-filter="art">그림</button></div></div>
+  <div class="styles" id="styles">
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st1" value="연필 스케치"><label for="st1"><div class="style-visual sv-sketch">✎</div><div class="style-copy"><b>연필 스케치</b><small>흑연선·종이결·손그림</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st2" value="수채화 그림책"><label for="st2"><div class="style-visual sv-water">◌</div><div class="style-copy"><b>수채화 그림책</b><small>번짐·색연필·따뜻함</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st3" value="색연필 동화책"><label for="st3"><div class="style-visual sv-story">✐</div><div class="style-copy"><b>색연필 동화책</b><small>부드러운 색·종이 질감</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st4" value="임파스토 유화"><label for="st4"><div class="style-visual sv-oil">▰</div><div class="style-copy"><b>임파스토 유화</b><small>두꺼운 붓터치·회화적 빛</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st5" value="3D 치비 캐릭터"><label for="st5"><div class="style-visual sv-chibi"><span class="badge">인기</span>●</div><div class="style-copy"><b>3D 치비 캐릭터</b><small>큰 머리·미니 피규어</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st6" value="컬렉터블 토이 패키지"><label for="st6"><div class="style-visual sv-toy"><span class="badge">HOT</span>🧸</div><div class="style-copy"><b>컬렉터블 토이 패키지</b><small>피규어·블리스터 패키지</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st7" value="90년대 디스포저블 필름"><label for="st7"><div class="style-visual sv-film"><span class="badge">HOT</span>📸</div><div class="style-copy"><b>90s 디스포저블 필름</b><small>그레인·빛샘·우연한 스냅</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st8" value="Y2K 캠코더"><label for="st8"><div class="style-visual sv-cam"><span class="badge">인기</span>📼</div><div class="style-copy"><b>Y2K 캠코더</b><small>저해상도·날짜표시·노이즈</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st9" value="빈티지 스크랩북 콜라주"><label for="st9"><div class="style-visual sv-scrap"><span class="badge">HOT</span>✂️</div><div class="style-copy"><b>스크랩북 콜라주</b><small>폴라로이드·테이프·다이어리</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st10" value="시네마틱 영화 포스터"><label for="st10"><div class="style-visual sv-poster"><span class="badge">HOT</span>🎬</div><div class="style-copy"><b>시네마틱 영화 포스터</b><small>극적 조명·필름 그레인</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st11" value="온카메라 플래시 포트레이트"><label for="st11"><div class="style-visual sv-flash"><span class="badge">인기</span>⚡</div><div class="style-copy"><b>온카메라 플래시</b><small>파파라치·즉흥 인물사진</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st12" value="미니멀 패션 에디토리얼"><label for="st12"><div class="style-visual sv-editorial">◻️</div><div class="style-copy"><b>패션 에디토리얼</b><small>스튜디오·여백·잡지 화보</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st13" value="손그림 낙서 오버레이"><label for="st13"><div class="style-visual sv-doodle"><span class="badge">HOT</span>✏️</div><div class="style-copy"><b>낙서 오버레이</b><small>사진 위 크레용·마커 드로잉</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st14" value="클레이 스톱모션"><label for="st14"><div class="style-visual sv-clay">🟠</div><div class="style-copy"><b>클레이 스톱모션</b><small>점토 질감·손맛·미니 세트</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st15" value="레트로 픽셀아트"><label for="st15"><div class="style-visual sv-pixel">▦</div><div class="style-copy"><b>레트로 픽셀아트</b><small>16비트·제한 팔레트</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st16" value="미니어처 디오라마"><label for="st16"><div class="style-visual sv-mini">🏠</div><div class="style-copy"><b>미니어처 디오라마</b><small>작은 세계·틸트시프트 느낌</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st17" value="포토부스 4컷"><label for="st17"><div class="style-visual sv-photobooth"><span class="badge">인기</span>🎞️</div><div class="style-copy"><b>포토부스 4컷</b><small>네 컷·즉흥 표정·필름 스트립</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st18" value="스티커팩 캐릭터"><label for="st18"><div class="style-visual sv-sticker"><span class="badge">인기</span>✨</div><div class="style-copy"><b>스티커팩 캐릭터</b><small>다양한 포즈·다이컷 스티커</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st19" value="니트 인형"><label for="st19"><div class="style-visual sv-knit">🧶</div><div class="style-copy"><b>니트 인형</b><small>뜨개 질감·포근한 핸드메이드</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st20" value="아크릴 키링 제품샷"><label for="st20"><div class="style-visual sv-keyring"><span class="badge">굿즈</span>🔑</div><div class="style-copy"><b>아크릴 키링 제품샷</b><small>캐릭터 굿즈·투명 아크릴</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st21" value="매거진 커버"><label for="st21"><div class="style-visual sv-magazine"><span class="badge">인기</span>📰</div><div class="style-copy"><b>매거진 커버</b><small>에디토리얼·표지 여백·화보</small></div></label></div>
+    <div class="style-card" data-cat="art"><input type="radio" name="style" id="st22" value="아이소메트릭 미니룸"><label for="st22"><div class="style-visual sv-isometric">🧊</div><div class="style-copy"><b>아이소메트릭 미니룸</b><small>작은 방·정돈된 오브젝트</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st23" value="레트로 여행 엽서"><label for="st23"><div class="style-visual sv-postcard">🌅</div><div class="style-copy"><b>레트로 여행 엽서</b><small>바랜 컬러·관광 포스터 감성</small></div></label></div>
+    <div class="style-card" data-cat="trend"><input type="radio" name="style" id="st24" value="블라인드박스 피규어"><label for="st24"><div class="style-visual sv-blindbox"><span class="badge">HOT</span>🎁</div><div class="style-copy"><b>블라인드박스 피규어</b><small>랜덤 토이·박스 패키지·컬렉션</small></div></label></div>
+  </div>
+  <fieldset class="field"><legend>어떤 분위기가 좋아요?</legend><div class="chips" id="moods"><button class="chip">따뜻한</button><button class="chip">귀여운</button><button class="chip">감성적인</button><button class="chip">고급스러운</button><button class="chip">재미있는</button><button class="chip">미니멀한</button><button class="chip">몽환적인</button><button class="chip">레트로</button></div></fieldset>
+  <div class="sticky-actions"><button class="softbtn" data-go="1">이전</button><button class="primary" data-next="3">다음</button></div>
+</section>
+
+<section class="screen" data-screen="3">
+  <div class="eyebrow">3 / 4 · 맞춤 설정</div><h2 class="sectiontitle">내 사진답게 조금만 맞춰볼까요?</h2><p class="desc">잘 모르겠다면 기본 선택 그대로 넘어가도 됩니다.</p>
+  <div class="onna-guide"><img src="assets/onna-guide-think.png" alt="ONNA 맞춤 설정 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA TIP · 핵심만 남기기</b><span>너무 많이 고를 필요 없어요. “이건 꼭 그대로!” 싶은 특징만 남기면 됩니다.</span></div></div>
+  <div class="current-photo" id="photoSticky3"><img class="tinyPreview" alt="원본 미리보기"><div><b>현재 원본</b><span id="chosenStyleMini">선택한 스타일을 적용합니다.</span></div></div>
+  <fieldset class="field"><legend>반드시 유지할 것</legend><p class="hint">원본 유형에 따라 추천 항목을 자동 선택해두었습니다.</p><div class="chips" id="preserve"><button class="chip">대상의 정체성</button><button class="chip">얼굴과 표정</button><button class="chip">헤어스타일</button><button class="chip">자세와 방향</button><button class="chip">의상과 소품</button><button class="chip">대표 색상</button><button class="chip">인물·대상의 수</button><button class="chip">원본 구도</button><button class="chip">제품 형태와 로고</button><button class="chip">장소의 구조</button></div></fieldset>
+  <div class="field"><label for="signature">꼭 지키고 싶은 특징 <span style="font-weight:500;color:var(--muted)">(선택)</span></label><textarea id="signature" placeholder="예: 크림색 강아지, 파란 목줄, 왼쪽 귀의 갈색 무늬는 반드시 유지"></textarea></div>
+  <fieldset class="field"><legend>SNS 사용처</legend><div class="grid2">
+    <div class="option"><input type="radio" name="use" id="u1" value="인스타그램 세로 피드|4:5|1080×1350"><label for="u1"><b>📱 인스타 피드</b><small>4:5 · 1080×1350</small></label></div>
+    <div class="option"><input type="radio" name="use" id="u2" value="인스타그램·Threads 정사각형|1:1|1080×1080"><label for="u2"><b>⬜ 정사각형</b><small>1:1 · 1080×1080</small></label></div>
+    <div class="option"><input type="radio" name="use" id="u3" value="릴스·스토리 세로 화면|9:16|1080×1920"><label for="u3"><b>🎬 릴스·스토리</b><small>9:16 · 1080×1920</small></label></div>
+    <div class="option"><input type="radio" name="use" id="u4" value="가로 대표 이미지|16:9|1920×1080"><label for="u4"><b>🖥️ 가로 이미지</b><small>16:9 · 1920×1080</small></label></div>
+  </div></fieldset>
+  <div class="field"><label for="composition">구도</label><select id="composition"><option>대상을 중앙에 두고 여백을 충분히 남긴 깔끔한 구도</option><option>대상을 화면 중앙보다 약간 아래에 배치하고 넓은 네거티브 스페이스</option><option>얼굴과 상반신 중심의 가까운 포트레이트 구도</option><option>전신이 자연스럽게 보이는 세로형 구도</option><option>제품이 주인공이 되는 상업용 제품 촬영 구도</option><option>장면 전체가 보이는 영화적 와이드 구도</option></select></div>
+  <div class="field"><label for="background">배경</label><select id="background"><option>선택한 스타일과 조화되는 단순하고 깔끔한 배경</option><option>따뜻한 크림 아이보리색 배경</option><option>밝고 자연스러운 실내 공간</option><option>감성적인 야외 자연광 배경</option><option>전문 스튜디오 촬영 배경</option><option>원본 배경의 구조와 분위기 유지</option><option>배경 없이 투명 배경처럼 피사체만 분리</option></select></div>
+  <div class="field"><label for="extra">추가로 원하는 것 <span style="font-weight:500;color:var(--muted)">(선택)</span></label><textarea id="extra" placeholder="예: 상단에 작은 제목을 넣을 여백을 남겨줘 / 소품으로 노트북과 책을 배치해줘"></textarea></div>
+  <div class="sticky-actions"><button class="softbtn" data-go="2">이전</button><button class="primary" id="generateBtn">프롬프트 만들기</button></div>
+</section>
+
+<section class="screen" data-screen="4">
+  <div class="eyebrow">4 / 4 · 완성</div><h2 class="sectiontitle">🎉 프롬프트가 완성됐어요</h2><p class="desc">복사한 뒤 이미지 생성 AI에 원본 사진과 함께 붙여넣으면 됩니다.</p>
+  <div class="onna-guide success-guide"><img src="assets/onna-guide-thumbs.png" alt="ONNA 프롬프트 완료 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA · 완성!</b><span>잘했어요! 이제 프롬프트를 복사하고, 원본 사진과 함께 AI에 붙여넣으면 끝이에요.</span></div></div>
+  <div class="successbox"><b>이제 2번만 하면 돼요.</b><span>① 프롬프트 복사 → ② AI에서 원본 사진과 함께 붙여넣기</span></div>
+  <button class="primary" id="copyPrompt" style="width:100%">📋 프롬프트 복사하기</button><div class="copymsg" id="copyMsg"></div>
+  <div class="prompt-card" id="promptCard"><div class="prompt-head"><b>완성된 프롬프트</b><button class="toggleprompt" id="togglePrompt">내용 보기 ↓</button></div><div class="prompt-text" id="promptText"></div></div>
+  <div class="field"><label>이미지 생성 AI 열기</label><div class="ai-grid"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot ↗</a><a href="https://wrtn.ai/" target="_blank" rel="noopener">뤼튼 ↗</a></div><p class="hint">AI 서비스에서 원본 사진을 다시 첨부한 뒤 복사한 프롬프트를 붙여넣으세요.</p></div>
+  <div class="onna-guide compact"><img src="assets/onna-guide-tablet.png" alt="ONNA 사용법 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA GUIDE · 사용 순서</b><span>복사 → AI 열기 → 원본 사진 첨부 → 붙여넣기. 이 순서대로 하면 처음 써보는 분도 훨씬 편해요.</span></div></div>
+  <div class="heroactions"><button class="secondary" data-go="compare">🪄 결과가 나왔어요</button><button class="sharebtn" id="shareApp">↗ 친구에게 앱 알려주기</button></div>
+  <div class="onna-guide share-guide"><img src="assets/onna-guide-share.png" alt="ONNA 공유 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA SHARE</b><span>“이거 너도 해봐!” 하고 싶은 친구가 떠오르면, 지금 스타일 그대로 챌린지 링크로 보내보세요.</span></div></div>
+  <div class="viral-card"><h3>✨ 이 스타일, 친구도 해보게 할까요?</h3><p>현재 선택한 스타일이 담긴 챌린지 링크를 보내면 친구는 같은 스타일로 바로 시작할 수 있어요.</p><div class="viral-actions"><button class="challengebtn" id="shareChallenge">친구에게 스타일 보내기</button><button class="captionbtn" id="copyCaption">SNS 올릴 문구 복사</button></div></div>
+  <div class="onna-guide success-guide compact"><img src="assets/onna-guide-celebrate.png" alt="ONNA 축하 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA CHEER</b><span>첫 결과가 바로 마음에 들지 않아도 괜찮아요. 저장하고, 수정하고, 다시 공유해보세요!</span></div></div>
+  <div class="follow-card"><b>새로운 인기 스타일은 온나에듀랩에서 계속 업데이트해요.</b><p>앱이 유용했다면 팔로우해두고 다음 프롬프트도 바로 써보세요.</p><div class="sns-links"><a href="https://www.instagram.com/onnaedulab/" target="_blank" rel="noopener">Instagram @onnaedulab ↗</a><a href="https://www.threads.net/@onnaedulab" target="_blank" rel="noopener">Threads @onnaedulab ↗</a></div></div>
+  <div class="smalllinks"><button data-go="3">설정 수정</button><button id="newWork">새로 만들기</button></div>
+</section>
+
+<section class="screen" data-screen="compare">
+  <div class="eyebrow">결과 다듬기</div><h2 class="sectiontitle">원본과 결과를 비교해볼까요?</h2><p class="desc">아쉬운 부분만 고르면 수정 프롬프트를 다시 만들어드립니다.</p>
+  <div class="onna-guide"><img src="assets/onna-guide-point.png" alt="ONNA 결과 수정 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA TIP · 다시 만들 필요 없어요</b><span>아쉬운 부분만 골라주세요. 제가 딱 그 부분만 고치는 수정 프롬프트로 다시 정리해드릴게요.</span></div></div>
+  <div class="compare"><figure><figcaption>원본</figcaption><div id="originalHolder" class="placeholder">원본 이미지</div></figure><figure><figcaption>AI 결과</figcaption><div id="resultHolder" class="placeholder"><div><input class="resultinput" type="file" id="resultFile" accept="image/*"><label class="uploadbtn" for="resultFile">결과 이미지 선택</label></div></div></figure></div>
+  <fieldset class="field"><legend>어떤 부분이 아쉬웠나요?</legend><div class="chips" id="fixes"><button class="chip">얼굴·정체성이 달라요</button><button class="chip">손·팔다리가 이상해요</button><button class="chip">색감이 달라요</button><button class="chip">배경을 더 단순하게</button><button class="chip">구도·여백을 바꾸고 싶어요</button><button class="chip">원하지 않은 글자를 지워주세요</button><button class="chip">선택한 스타일을 더 강하게</button><button class="chip">원본 특징을 더 강하게</button></div></fieldset>
+  <div class="field"><label for="fixDetail">구체적인 수정 요청 <span style="font-weight:500;color:var(--muted)">(선택)</span></label><textarea id="fixDetail" placeholder="예: 가방 색을 원본의 아이보리색으로 돌려줘"></textarea></div>
+  <div class="heroactions"><button class="primary" id="makeFix">수정 프롬프트 만들기</button><button class="softbtn" data-go="4">완성 화면으로</button></div>
+</section>
+
+<section class="screen" data-screen="fix">
+  <div class="eyebrow">수정 프롬프트</div><h2 class="sectiontitle">요청한 부분만 다시 고쳐볼게요</h2><p class="desc">AI에 원본 이미지와 현재 결과 이미지를 함께 첨부한 뒤 아래 프롬프트를 붙여넣으세요.</p>
+  <div class="onna-guide"><img src="assets/onna-guide-tablet.png" alt="ONNA 수정 프롬프트 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA · 한 번 더!</b><span>원본과 현재 결과를 함께 첨부하면, 고치고 싶은 부분을 더 정확하게 전달할 수 있어요.</span></div></div>
+  <button class="primary" id="copyFix" style="width:100%">📋 수정 프롬프트 복사</button><div class="copymsg" id="fixCopyMsg"></div>
+  <div class="prompt-card open"><div class="prompt-head"><b>수정 프롬프트</b></div><div class="prompt-text" id="fixText" style="max-height:650px"></div></div>
+  <div class="heroactions" style="margin-top:14px"><button class="softbtn" data-go="compare">다시 수정 선택</button><button class="sharebtn" id="shareApp2">↗ 앱 공유하기</button></div>
+</section>
+<div class="brand-signature"><img src="assets/onnaedulab-logo.png" alt="ONNA EDULAB"><span>made by ONNA EDULAB</span></div>
+<div class="meta-links"><a href='./privacy.html'>개인정보 안내</a><a href='./offline.html'>오프라인 안내</a><a href="https://www.instagram.com/onnaedulab/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@onnaedulab" target="_blank" rel="noopener">Threads</a></div>
+</main>
+</div>
+
+<div class="install-banner" id="installBanner" hidden>
+  <img src="assets/onna-guide-welcome.png" alt="ONNA 앱 설치 안내">
+  <div class="install-copy">
+    <b id="installTitle">ONNA Prompt를 앱처럼 설치할까요?</b>
+    <p id="installText">홈 화면에 두면 다음에는 링크를 찾지 않고 바로 열 수 있어요.</p>
+    <div class="install-actions">
+      <button class="install-primary" id="installAction">앱처럼 설치하기</button>
+      <button class="install-ghost" id="installDismiss">나중에</button>
+      <button class="install-link" id="installLearn" type="button">설치 방법 보기</button>
+    </div>
+  </div>
+</div>
+<dialog id="installHelp"><div class="modal"><h3>홈 화면에 추가하는 방법</h3><p>Android와 iPhone의 설치 방식이 조금 달라요. 아래 안내대로 진행해보세요.</p><div class="helpsteps"><div class="helpstep"><div class="num">1</div><div><b>Android Chrome</b><p>프롬프트 복사 후 나타나는 “앱처럼 설치하기” 버튼을 누르면 설치를 진행할 수 있어요.</p></div></div><div class="helpstep"><div class="num">2</div><div><b>iPhone Safari</b><p>화면 아래의 공유 버튼을 누른 뒤 <strong>홈 화면에 추가</strong>를 선택하세요.</p></div></div><div class="helpstep"><div class="num">3</div><div><b>Instagram / Threads 안 브라우저</b><p>설치가 제한될 수 있어요. 공유 메뉴에서 <strong>Safari</strong> 또는 <strong>Chrome</strong>으로 열면 더 안정적으로 사용할 수 있어요.</p></div></div></div><div class="modal-actions"><button class="primary" id="closeInstallHelp">확인</button></div></div></dialog>
+
+<div class="viral-toast" id="viralToast" role="status" aria-live="polite"></div>
+<dialog id="settings"><div class="modal"><h3>ONNA Prompt 설정</h3><p>작성한 선택값은 이 기기의 브라우저에만 저장됩니다. 원본 이미지는 저장하지 않습니다.</p><div class="modal-actions"><button class="softbtn" id="resetData">작성 내용 초기화</button><button class="primary" id="closeSettings">닫기</button></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STORAGE='onnaPromptPublicV2';
+const screens=['start','1','2','3','4','compare','fix'];
+let originalData='';
+let generatedPrompt='';
+const styleText={
+'연필 스케치':'얇고 자연스러운 흑연선, 섬세한 교차 해칭, 미세한 종이 결, 부드러운 흑백 명암, 손으로 그린 듯한 불완전한 선과 여백',
+'수채화 그림책':'투명하게 겹쳐지는 수채 물감, 자연스러운 번짐, 얇은 연필 윤곽선, 따뜻한 수제 종이 질감, 낮은 채도의 부드러운 색, 포근한 그림책 분위기',
+'색연필 동화책':'섬세한 색연필 결, 부드러운 색 겹침, 얇은 손그림 윤곽선, 따뜻한 종이 질감, 단순하고 사랑스러운 동화책 표현',
+'임파스토 유화':'두껍고 입체적인 임파스토 붓터치, 겹쳐진 물감, 캔버스 질감, 풍부한 색과 회화적인 빛, 실제 손으로 그린 유화 작품의 재료감',
+'3D 치비 캐릭터':'원본 정체성을 유지한 큰 머리와 작은 몸의 귀여운 치비 비율, 둥글고 부드러운 3D 피규어 재질, 정교한 표정, 따뜻한 스튜디오 조명, 상업용 캐릭터 피규어 수준의 완성도',
+'컬렉터블 토이 패키지':'원본 대상을 프리미엄 컬렉터블 피규어로 재해석하고 투명 블리스터 또는 아크릴 패키지 안에 배치, 소품을 정돈된 액세서리 슬롯에 구성, 사실적인 플라스틱·종이·아크릴 재질, 정면 제품 사진, 패키지 텍스트는 최소화하고 식별 가능한 짧은 라벨만 사용',
+'90년대 디스포저블 필름':'1990년대 일회용 필름카메라로 우연히 찍은 듯한 스냅, 낮은 채도, 따뜻한 앰버와 바랜 시안, 먼지 낀 필름 그레인, 약한 모션 블러, 불균일한 노출, 가벼운 스크래치와 빛샘, 지나치게 완벽하지 않은 자연스러운 순간',
+'Y2K 캠코더':'2000년대 초반 가정용 디지털 캠코더 영상의 한 프레임처럼 보이는 저해상도 질감, 약한 인터레이스와 디지털 노이즈, 색 번짐, 강한 자동노출, 날짜·시간 표시가 들어갈 수 있는 여백, 즉흥적인 홈비디오 분위기',
+'빈티지 스크랩북 콜라주':'하나의 원본을 여러 장의 작은 인화사진·폴라로이드·종이 조각으로 재구성한 스크랩북, 살짝 기울어진 사진, 마스킹테이프와 종이 찢김, 손글씨 메모용 여백, 아날로그 다이어리 질감, 따뜻하고 개인적인 기억의 분위기',
+'시네마틱 영화 포스터':'현대 영화 포스터 같은 극적인 조명과 색보정, 주인공이 분명한 시네마틱 구도, 필름 그레인, 깊은 그림자, 장르가 느껴지는 배경, 포스터 타이틀을 위한 명확한 여백, 과한 가짜 평론 문구나 읽기 어려운 텍스트는 제외',
+'온카메라 플래시 포트레이트':'밤이나 실내에서 카메라 직광 플래시로 순간 포착한 듯한 인물사진, 피사체는 선명하고 배경은 살짝 어둡게 떨어지는 노출, 미세한 필름 그레인, 자연스러운 피부 질감, 즉흥적이고 솔직한 파파라치 스냅 분위기',
+'미니멀 패션 에디토리얼':'고급 패션 매거진 화보처럼 절제된 스튜디오 조명, 넓은 여백, 세련된 중성 팔레트, 깨끗한 배경, 섬세한 소재 표현, 한두 개의 강한 포즈나 오브젝트만 사용하는 편집 디자인',
+'손그림 낙서 오버레이':'원본 사진의 핵심 피사체는 유지하면서 사진 위에 크레용·색연필·마커로 직접 그린 듯한 별, 하트, 선, 작은 메모형 낙서를 자연스럽게 겹침, 거칠고 불규칙한 손맛, 밝고 유쾌한 소셜 다이어리 감성',
+'클레이 스톱모션':'손으로 빚은 점토 캐릭터와 세트처럼 보이는 부드러운 클레이 질감, 작은 손자국과 재료의 불균일함, 스톱모션 영화의 미니 세트 조명, 따뜻한 색감, 디지털 3D보다 실제 점토 공예에 가까운 표현',
+'레트로 픽셀아트':'16비트 게임 그래픽 같은 또렷한 픽셀 블록, 제한된 색상 팔레트, 단순화한 명암과 실루엣, 안티앨리어싱을 최소화한 레트로 게임 화면 감성, 원본 특징이 픽셀 수준에서도 알아보이게 유지',
+'미니어처 디오라마':'실제 대상을 축소해 만든 정교한 미니어처 세트, 작은 소품과 구조물, 현실적인 재료 질감, 얕은 심도와 틸트시프트 렌즈 느낌, 따뜻한 소형 세트 조명, 손바닥 위 작은 세계 같은 스케일감',
+'포토부스 4컷':'하나의 인물이나 캐릭터를 세로형 네 컷 포토부스 스트립으로 구성, 컷마다 표정과 포즈가 조금씩 다르고 동일한 인물 정체성은 유지, 즉석사진의 부드러운 플래시와 살짝 바랜 색, 심플한 프레임과 자연스러운 장난스러운 순간',
+'스티커팩 캐릭터':'원본 캐릭터나 인물의 정체성을 유지한 6~8개의 다양한 표정과 포즈를 하나의 스티커 시트에 정돈, 각 요소는 두꺼운 흰색 다이컷 테두리, 선명한 실루엣, 간단한 소품, 배경과 확실히 분리된 귀엽고 실용적인 스티커팩 구성',
+'니트 인형':'원본 대상을 손뜨개 니트 인형으로 재해석, 촘촘한 실과 코바늘 짜임, 부드러운 솜 충전감, 둥근 형태, 작은 봉제 디테일, 포근한 핸드메이드 질감과 따뜻한 자연광',
+'아크릴 키링 제품샷':'원본 캐릭터를 투명 아크릴 키링 굿즈로 제작한 듯한 상업용 제품 사진, 깨끗한 커팅 라인, 투명 아크릴 두께와 가장자리 반사, 금속 키링 연결부, 정돈된 스튜디오 배경과 실제 판매 가능한 굿즈 수준의 마감',
+'매거진 커버':'현대 라이프스타일 또는 패션 매거진 표지 같은 강한 주인공 중심 구도, 깔끔한 에디토리얼 조명과 충분한 타이포그래피 여백, 세련된 색보정, 실제 글자 생성은 최소화하고 제목을 넣을 공간만 명확하게 확보',
+'아이소메트릭 미니룸':'45도 아이소메트릭 시점의 작은 방 또는 작업실 디오라마, 벽과 바닥이 정돈된 입체 구조, 원본 인물·캐릭터의 특징과 관련 소품을 미니 오브젝트로 구성, 부드러운 그림자와 귀여운 미니어처 공간감',
+'레트로 여행 엽서':'1960~1980년대 관광 엽서와 여행 포스터의 바랜 인쇄 질감, 제한된 색 팔레트, 단순화된 형태, 따뜻한 햇빛, 약간의 종이 노화와 인쇄 망점, 장소나 피사체가 한눈에 들어오는 대담한 구도',
+'블라인드박스 피규어':'원본 대상을 작은 랜덤 컬렉터블 토이로 재해석, 둥글고 귀여운 피규어 비율, 매트한 소프트 비닐 재질, 옆에 동일한 브랜드의 작은 블라인드박스 패키지를 배치, 여러 시리즈 중 하나처럼 보이는 프리미엄 토이 사진'
+};
+const purposeText={trend:'SNS에서 유행하는 스타일을 재미있게 재현하는 개인 콘텐츠',portrait:'원본 인물의 정체성을 유지한 프로필·감성 이미지',character:'캐릭터 또는 반려동물의 고유 특징을 유지한 창작 이미지',promo:'SNS 홍보에 바로 사용할 수 있는 시선을 끄는 콘텐츠 이미지',product:'제품 또는 굿즈가 중심이 되는 상업용 비주얼',teacher:'수업·교육 콘텐츠에 사용할 수 있는 명확하고 친근한 이미지'};
+const preserveMap={
+'인물 사진':['대상의 정체성','얼굴과 표정','헤어스타일','의상과 소품','인물·대상의 수'],
+'반려동물 사진':['대상의 정체성','얼굴과 표정','대표 색상','인물·대상의 수'],
+'캐릭터 또는 직접 그린 그림':['대상의 정체성','얼굴과 표정','의상과 소품','대표 색상','인물·대상의 수'],
+'제품 또는 굿즈':['대상의 정체성','대표 색상','제품 형태와 로고','인물·대상의 수'],
+'음식 또는 메뉴':['대상의 정체성','대표 색상','원본 구도'],
+'풍경, 여행지 또는 공간':['장소의 구조','대표 색상','원본 구도']
+};
+function state(){return JSON.parse(localStorage.getItem(STORAGE)||'{}')}
+function save(){const d={purpose:$('input[name=purpose]:checked')?.value||'',subject:$('input[name=subject]:checked')?.value||'',style:$('input[name=style]:checked')?.value||'',use:$('input[name=use]:checked')?.value||'',moods:$$('#moods .selected').map(x=>x.textContent),preserve:$$('#preserve .selected').map(x=>x.textContent),signature:$('#signature').value,composition:$('#composition').value,background:$('#background').value,extra:$('#extra').value,fixes:$$('#fixes .selected').map(x=>x.textContent),fixDetail:$('#fixDetail').value};localStorage.setItem(STORAGE,JSON.stringify(d));}
+function restore(){const d=state();['purpose','subject','style','use'].forEach(n=>{if(d[n]){const el=$(`input[name=${n}][value="${CSS.escape(d[n])}"]`);if(el)el.checked=true}});['moods','preserve','fixes'].forEach(id=>{$$('#'+id+' .chip').forEach(b=>{if((d[id]||[]).includes(b.textContent))b.classList.add('selected')})});['signature','composition','background','extra','fixDetail'].forEach(id=>{if(d[id]!==undefined&&$('#'+id))$('#'+id).value=d[id]});}
+function show(name){screens.forEach(s=>{const el=$(`[data-screen="${s}"]`);if(el)el.classList.toggle('active',s===String(name))});const steps={start:0,'1':25,'2':50,'3':75,'4':100,compare:100,fix:100};$('#progressBar').style.width=(steps[name]||0)+'%';window.scrollTo({top:0,behavior:'smooth'});if(name==='2'||name==='3')syncTiny();if(name==='3')$('#chosenStyleMini').textContent=($('input[name=style]:checked')?.value||'선택한 스타일')+'을 적용합니다.';}
+function syncTiny(){if(!originalData)return;$$('.tinyPreview').forEach(i=>i.src=originalData);$$('.current-photo').forEach(x=>x.classList.add('show'))}
+function validate(step){if(step===2){if(!$('input[name=purpose]:checked'))return alert('무엇을 만들지 먼저 선택해주세요.'),false;if(!$('input[name=subject]:checked'))return alert('원본 유형을 선택해주세요.'),false;autoPreserve();}if(step===3&&!$('input[name=style]:checked'))return alert('스타일을 하나 선택해주세요.'),false;return true}
+
+function toggleTeacherGuide(){
+  const on = $('input[name=purpose]:checked')?.value==='teacher';
+  const tg=$('#teacherGuide');
+  if(tg) tg.classList.toggle('show', on);
+}
+function autoPreserve(){const subject=$('input[name=subject]:checked')?.value;if(!subject)return;const recommended=preserveMap[subject]||[];$$('#preserve .chip').forEach(b=>b.classList.toggle('selected',recommended.includes(b.textContent)));save();}
+function getValues(){const u=($('input[name=use]:checked')?.value||'인스타그램 세로 피드|4:5|1080×1350').split('|');return{purpose:$('input[name=purpose]:checked')?.value||'trend',subject:$('input[name=subject]:checked')?.value||'원본 이미지',style:$('input[name=style]:checked')?.value||'수채화 그림책',use:u[0],ratio:u[1],size:u[2],moods:$$('#moods .selected').map(x=>x.textContent).join(', ')||'자연스럽고 완성도 높은',preserve:$$('#preserve .selected').map(x=>x.textContent).join(', ')||'원본 대상의 정체성과 대표 특징',signature:$('#signature').value.trim(),composition:$('#composition').value,background:$('#background').value,extra:$('#extra').value.trim()}}
+function buildPrompt(){const v=getValues();return `첨부한 원본 이미지를 참고하여 ${v.style} 스타일의 이미지를 만들어줘.\n\n[목적]\n${purposeText[v.purpose]}\n\n[원본 이미지의 역할]\n첨부 이미지는 무엇을 그릴지 결정하는 기준 이미지다. 새로운 대상을 임의로 만들기보다 원본의 대상과 고유 특징을 우선해서 보존한다.\n\n[원본 유형]\n${v.subject}\n\n[반드시 유지할 요소]\n- ${v.preserve.split(', ').join('\n- ')}${v.signature?'\n- 특히 중요한 특징: '+v.signature:''}\n\n[선택한 스타일]\n${v.style}\n${styleText[v.style]}\n전체 장면은 하나의 일관된 시각 언어로 표현하고 서로 다른 화풍을 섞지 않는다.\n\n[분위기]\n${v.moods}\n\n[배경]\n${v.background}\n\n[구도]\n${v.composition}\n대상의 얼굴, 제품 로고, 캐릭터의 대표 특징처럼 식별에 중요한 요소를 가리지 않는다.\n\n[SNS 출력]\n- 사용처: ${v.use}\n- 화면 비율: ${v.ratio}\n- 권장 해상도: ${v.size}\n- 모바일 피드에서 작은 썸네일로 보아도 주인공이 즉시 인식되도록 구성\n${v.extra?'\n[추가 요청]\n'+v.extra+'\n':''}\n[반드시 피할 것]\n- 원본과 다른 사람·동물·캐릭터로 정체성 변경\n- 얼굴, 체형, 종족, 캐릭터 디자인, 제품 형태, 로고의 불필요한 왜곡\n- 손가락·팔다리·소품의 임의 추가, 삭제, 중복, 융합\n- 의미 없는 문자, 가짜 로고, 서명, 워터마크\n- 과도하게 복잡한 배경과 핵심 피사체를 가리는 장식\n- 서로 다른 스타일의 혼합\n\n결과는 원본을 알아볼 수 있으면서도 선택한 ${v.style}의 특징이 첫눈에 분명하게 느껴지도록 완성해줘.`}
+function buildFix(){const v=getValues(), fixes=$$('#fixes .selected').map(x=>'- '+x).join('\n')||'- 전체 완성도를 높이되 원본 정체성과 현재 좋은 부분은 그대로 유지';return `원본 이미지와 현재 생성된 결과 이미지를 함께 참고하여 결과 이미지를 수정해줘.\n\n[가장 중요한 원칙]\n새 이미지를 처음부터 다시 만드는 것이 아니라, 현재 결과에서 요청한 문제만 고친다. 수정이 필요 없는 부분은 유지한다.\n\n[원본 유지 기준]\n- ${v.preserve.split(', ').join('\n- ')}${v.signature?'\n- '+v.signature:''}\n\n[유지할 스타일]\n${v.style}: ${styleText[v.style]}\n\n[수정할 항목]\n${fixes}${$('#fixDetail').value.trim()?'\n- 구체 요청: '+$('#fixDetail').value.trim():''}\n\n[출력 유지]\n- ${v.use}\n- ${v.ratio}\n- ${v.size}\n- ${v.composition}\n\n[금지]\n새로운 사람, 팔다리, 손가락, 물건, 글자, 로고, 워터마크를 임의로 추가하지 않는다. 원본에 있던 고유 특징을 지우거나 다른 것으로 바꾸지 않는다.\n\n요청한 오류만 자연스럽게 수정하고 현재 결과의 좋은 부분은 그대로 보존해줘.`}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$(msg).textContent='✓ 복사됐어요. 이제 AI에 원본 사진과 함께 붙여넣으세요.';setTimeout(()=>$(msg).textContent='',3500)}
+function toast(msg){const t=$('#viralToast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__onnaToast);window.__onnaToast=setTimeout(()=>t.classList.remove('show'),2600)}
+function challengeUrl(){const v=getValues();const u=new URL(location.href);u.searchParams.set('challenge',v.style);u.hash='';return u.toString()}
+async function shareChallenge(){const v=getValues();const data={title:`${v.style} 챌린지 | ONNA Prompt`,text:`나는 ${v.style} 해봤어요 ✨ 너도 사진 한 장으로 해봐! 프롬프트는 직접 안 써도 돼요.`,url:challengeUrl()};if(navigator.share){try{await navigator.share(data);return}catch(e){}}try{await navigator.clipboard.writeText(`${data.text}\n${data.url}`);toast('스타일 챌린지 링크를 복사했어요 ✨')}catch(e){toast('공유 링크를 복사하지 못했어요.')}}
+async function copyCaption(){const v=getValues();const txt=`요즘 보던 ${v.style}, 나도 해봤어요 ✨\n\n프롬프트를 직접 길게 쓰지 않고 사진과 스타일만 골라서 만들었어요.\n“이거 나도 해보고 싶은데?” 했던 분은 ONNA Prompt에서 바로 해보세요.\n\n@onnaedulab #ONNAPrompt #AI이미지 #이미지프롬프트 #생성형AI`;try{await navigator.clipboard.writeText(txt);toast('SNS 게시 문구를 복사했어요 📋')}catch(e){toast('게시 문구를 복사하지 못했어요.')}}
+async function shareApp(){const data={title:'ONNA Prompt',text:'프롬프트가 어려울 때, 원하는 스타일만 고르면 이미지 프롬프트가 자동으로 완성돼요.',url:location.origin+location.pathname};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.url);toast('앱 주소를 복사했어요. 친구에게 보내보세요!')}catch(e){}}}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.next);if(validate(n))show(String(n))}));
+$$('.chip').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();b.classList.toggle('selected');save()}));
+$$('input[type=radio],select,textarea').forEach(e=>e.addEventListener('change',()=>{save();toggleTeacherGuide();}));$$('textarea').forEach(e=>e.addEventListener('input',save));
+$('#originalFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{originalData=r.result;$('#originalPreview').src=originalData;$('#originalPreview').style.display='block';syncTiny()};r.readAsDataURL(f)});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{$$('.seg button').forEach(x=>x.classList.toggle('active',x===b));const f=b.dataset.filter;$$('.style-card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f))}));
+$('#generateBtn').addEventListener('click',()=>{if(!$('input[name=use]:checked'))$('#u1').checked=true;generatedPrompt=buildPrompt();$('#promptText').textContent=generatedPrompt;save();show('4')});
+$('#copyPrompt').addEventListener('click',()=>{if(!generatedPrompt)generatedPrompt=buildPrompt();copyText(generatedPrompt,'#copyMsg')});
+$('#togglePrompt').addEventListener('click',()=>{const c=$('#promptCard');c.classList.toggle('open');$('#togglePrompt').textContent=c.classList.contains('open')?'내용 접기 ↑':'내용 보기 ↓'});
+$('#resultFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#resultHolder').innerHTML=`<img src="${r.result}" alt="AI 생성 결과">`};r.readAsDataURL(f)});
+function renderOriginalCompare(){if(!originalData)return;$('#originalHolder').innerHTML=`<img src="${originalData}" alt="원본 이미지">`}
+$('[data-go="compare"]').addEventListener('click',renderOriginalCompare);
+$('#makeFix').addEventListener('click',()=>{const t=buildFix();$('#fixText').textContent=t;show('fix')});
+$('#copyFix').addEventListener('click',()=>copyText($('#fixText').textContent,'#fixCopyMsg'));
+$('#shareApp').addEventListener('click',shareApp);$('#shareApp2').addEventListener('click',shareApp);
+
+$$('.mini-card[data-pick]').forEach(c=>c.addEventListener('click',()=>{const style=c.dataset.pick;const radio=$(`input[name=style][value="${CSS.escape(style)}"]`);if(radio)radio.checked=true;save();show('1')}));
+$('#shareChallenge').addEventListener('click',shareChallenge);
+$('#copyCaption').addEventListener('click',copyCaption);
+$('#challengeStart').addEventListener('click',()=>show('1'));
+$('#settingsBtn').addEventListener('click',()=>$('#settings').showModal());$('#closeSettings').addEventListener('click',()=>$('#settings').close());
+$('#resetData').addEventListener('click',()=>{if(confirm('저장된 선택값을 모두 초기화할까요?')){localStorage.removeItem(STORAGE);location.reload()}});
+$('#newWork').addEventListener('click',()=>{if(confirm('새 작업을 시작할까요? 선택값은 초기화됩니다.')){localStorage.removeItem(STORAGE);location.reload()}});
+$('#resumeBtn').addEventListener('click',()=>{const d=state();if(d.style&&d.subject&&d.purpose){show('3')}else if(d.subject&&d.purpose){show('2')}else{show('1')}});
+restore();
+const challengeParam=new URL(location.href).searchParams.get('challenge');
+if(challengeParam && styleText[challengeParam]){const r=$(`input[name=style][value="${CSS.escape(challengeParam)}"]`);if(r)r.checked=true;$('#challengeBanner').classList.add('show');$('#challengeText').textContent=`${challengeParam} 스타일로 바로 만들어보세요. 사진을 고르고 몇 번만 터치하면 프롬프트가 완성됩니다.`;save();}
+
+if(!$('input[name=use]:checked'))$('#u1').checked=true;
+show('start');
+
+restore();
+toggleTeacherGuide();
+</script>
+<script src="js/analytics.js" defer></script>
+<script src="js/pwa.js" defer></script>
+</body>
+</html>
