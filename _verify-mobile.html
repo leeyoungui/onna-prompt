@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ONNA Prompt · 375px 검증</title>
+<style>
+  html,body{margin:0;padding:0;background:#20242e}
+  .stage{width:375px;height:812px;margin:0;position:relative;background:#fff;overflow:hidden}
+  .stage iframe{width:375px;height:812px;border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div class="stage"><iframe id="app" src="./index.html?verify=375&v=2" title="ONNA Prompt 375px"></iframe></div>
+<script>
+(function(){
+  var errs=[]; window.__verifyErrs=errs;
+  var f=document.getElementById('app');
+  f.addEventListener('load', function(){
+    var d, w;
+    try{ d=f.contentDocument; w=f.contentWindow; }catch(e){ return; }
+    w.addEventListener('error', function(e){ errs.push('iframe error: '+(e.message||e.type)); });
+    w.addEventListener('unhandledrejection', function(e){ errs.push('iframe rejection: '+e.reason); });
+    // 수업 시연 기준: 목적·원본·스타일 하나씩 선택한 상태로 4단계(완성) 화면 렌더
+    var pick=function(sel){var el=d.querySelector(sel); if(el){el.checked=true; el.dispatchEvent(new Event('change',{bubbles:true}));}};
+    pick('input[name="purpose"]');
+    pick('input[name="subject"]');
+    var style=null;
+    var styles=d.querySelectorAll('input[name="style"]');
+    for(var i=0;i<styles.length;i++){ if(styles[i].value==='water'){style=styles[i];break;} }
+    if(!style && styles.length) style=styles[styles.length-1];
+    if(style){ style.checked=true; style.dispatchEvent(new Event('change',{bubbles:true})); }
+    var gen=d.getElementById('generateBtn');
+    if(gen){ gen.click(); }
+    else if(typeof w.show==='function'){ w.show('4'); }
+    var field=d.querySelector('.ai-grid');
+    if(field){ field.parentElement.scrollIntoView({block:'center'}); }
+    var b=field?field.querySelector('a'):null;
+    document.documentElement.setAttribute('data-ready','1');
+    window.__verifyState={
+      screen:(d.querySelector('.screen.active')||{}).dataset,
+      buttons:field?Array.prototype.map.call(field.querySelectorAll('a'),function(a){return a.textContent.trim();}):[],
+      buttonWidths:field?Array.prototype.map.call(field.querySelectorAll('a'),function(a){return Math.round(a.getBoundingClientRect().width);}):[],
+      overflow:field?Array.prototype.map.call(field.querySelectorAll('a'),function(a){return a.scrollWidth-a.clientWidth;}):[],
+      promoLeft:Array.prototype.map.call(d.querySelectorAll('.viral-card,.follow-card,.share-guide,.success-guide.compact,#shareApp,#shareChallenge,#copyCaption,.sns-links'),function(n){return n.className||n.id;}),
+      innerWidth:w.innerWidth,
+      errors:errs
+    };
+  });
+})();
+</script>
+</body>
+</html>

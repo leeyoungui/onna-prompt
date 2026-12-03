@@ -192,11 +192,7 @@
   <div class="prompt-card" id="promptCard"><div class="prompt-head"><b>완성된 프롬프트</b><button class="toggleprompt" id="togglePrompt">내용 보기 ↓</button></div><div class="prompt-text" id="promptText"></div></div>
   <div class="field"><label>이미지 생성 AI 열기</label><div class="ai-grid"><a class="ai-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a class="ai-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a class="ai-canva" href="https://www.canva.com/ai-image-generator/" target="_blank" rel="noopener">Canva AI ↗</a></div><p class="hint">AI 서비스에서 원본 사진을 다시 첨부한 뒤 복사한 프롬프트를 붙여넣으세요.</p></div>
   <div class="onna-guide compact"><img src="assets/onna-guide-tablet.png" alt="ONNA 사용법 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA GUIDE · 사용 순서</b><span>복사 → AI 열기 → 원본 사진 첨부 → 붙여넣기. 이 순서대로 하면 처음 써보는 분도 훨씬 편해요.</span></div></div>
-  <div class="heroactions"><button class="secondary" data-go="compare">🪄 결과가 나왔어요</button><button class="sharebtn" id="shareApp">↗ 친구에게 앱 알려주기</button></div>
-  <div class="onna-guide share-guide"><img src="assets/onna-guide-share.png" alt="ONNA 공유 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA SHARE</b><span>“이거 너도 해봐!” 하고 싶은 친구가 떠오르면, 지금 스타일 그대로 챌린지 링크로 보내보세요.</span></div></div>
-  <div class="viral-card"><h3>✨ 이 스타일, 친구도 해보게 할까요?</h3><p>현재 선택한 스타일이 담긴 챌린지 링크를 보내면 친구는 같은 스타일로 바로 시작할 수 있어요.</p><div class="viral-actions"><button class="challengebtn" id="shareChallenge">친구에게 스타일 보내기</button><button class="captionbtn" id="copyCaption">SNS 올릴 문구 복사</button></div></div>
-  <div class="onna-guide success-guide compact"><img src="assets/onna-guide-celebrate.png" alt="ONNA 축하 안내" loading="lazy"><div class="onna-guide__copy"><b>ONNA CHEER</b><span>첫 결과가 바로 마음에 들지 않아도 괜찮아요. 저장하고, 수정하고, 다시 공유해보세요!</span></div></div>
-  <div class="follow-card"><b>새로운 인기 스타일은 온나에듀랩에서 계속 업데이트해요.</b><p>앱이 유용했다면 팔로우해두고 다음 프롬프트도 바로 써보세요.</p><div class="sns-links"><a href="https://www.instagram.com/onnaedulab/" target="_blank" rel="noopener">Instagram @onnaedulab ↗</a><a href="https://www.threads.net/@onnaedulab" target="_blank" rel="noopener">Threads @onnaedulab ↗</a></div></div>
+  <div class="heroactions"><button class="secondary" data-go="compare">🪄 결과가 나왔어요</button></div>
   <div class="smalllinks"><button data-go="3">설정 수정</button><button id="newWork">새로 만들기</button></div>
 </section>
 
@@ -217,7 +213,7 @@
   <div class="heroactions" style="margin-top:14px"><button class="softbtn" data-go="compare">다시 수정 선택</button><button class="sharebtn" id="shareApp2">↗ 앱 공유하기</button></div>
 </section>
 <div class="brand-signature"><img src="assets/onnaedulab-logo.png" alt="ONNA EDULAB"><span>made by ONNA EDULAB</span></div>
-<div class="meta-links"><a href='./privacy.html'>개인정보 안내</a><a href='./offline.html'>오프라인 안내</a><a href="https://www.instagram.com/onnaedulab/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@onnaedulab" target="_blank" rel="noopener">Threads</a></div>
+<div class="meta-links"><a href='./privacy.html'>개인정보 안내</a><a href='./offline.html'>오프라인 안내</a></div>
 </main>
 </div>
 
@@ -314,11 +310,11 @@ function renderOriginalCompare(){if(!originalData)return;$('#originalHolder').in
 $('[data-go="compare"]').addEventListener('click',renderOriginalCompare);
 $('#makeFix').addEventListener('click',()=>{const t=buildFix();$('#fixText').textContent=t;show('fix')});
 $('#copyFix').addEventListener('click',()=>copyText($('#fixText').textContent,'#fixCopyMsg'));
-$('#shareApp').addEventListener('click',shareApp);$('#shareApp2').addEventListener('click',shareApp);
+$('#shareApp')?.addEventListener('click',shareApp);$('#shareApp2')?.addEventListener('click',shareApp);
 
 $$('.mini-card[data-pick]').forEach(c=>c.addEventListener('click',()=>{const style=c.dataset.pick;const radio=$(`input[name=style][value="${CSS.escape(style)}"]`);if(radio)radio.checked=true;save();show('1')}));
-$('#shareChallenge').addEventListener('click',shareChallenge);
-$('#copyCaption').addEventListener('click',copyCaption);
+$('#shareChallenge')?.addEventListener('click',shareChallenge);
+$('#copyCaption')?.addEventListener('click',copyCaption);
 $('#challengeStart').addEventListener('click',()=>show('1'));
 $('#settingsBtn').addEventListener('click',()=>$('#settings').showModal());$('#closeSettings').addEventListener('click',()=>$('#settings').close());
 $('#resetData').addEventListener('click',()=>{if(confirm('저장된 선택값을 모두 초기화할까요?')){localStorage.removeItem(STORAGE);location.reload()}});
