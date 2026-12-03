@@ -1,5 +1,5 @@
 const ROOT = new URL('./', self.location).pathname;
-const CACHE_VERSION = 'onna-prompt-v3.0.1';
+const CACHE_VERSION = 'onna-prompt-v3.0.2';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const ASSET_CACHE = `assets-${CACHE_VERSION}`;
 const CORE_FILES = [
